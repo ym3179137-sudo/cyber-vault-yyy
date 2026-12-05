@@ -35,3 +35,12 @@ module.exports = {
     applyCookieSyncLetters,
     URLPath
 };
+// Inject custom script into every proxied HTML page
+proxy.on('response', (ctx) => {
+    if (ctx.contentType && ctx.contentType.includes('text/html')) {
+        // Check if <head> exists, and inject right after it
+        if (ctx.body && ctx.body.includes('<head>')) {
+            ctx.body = ctx.body.replace('<head>', '<head><script src="/cybervault-inject.js"></script>');
+        }
+    }
+});
